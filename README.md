@@ -39,7 +39,7 @@ some random point of the video.
   forward buttons (`«`, `▶`, `»`) that skip `10s` on click and `1m` on
   middle-click when there is room.
 - **Volume and a compact fullscreen button** on the bottom right:
-  - `-` and `+` buttons (5% steps, hold to repeat, middle-click for 0 / 100) flanking a numeric LCD readout (click it to mute),
+  - `-` and `+` buttons (5% steps, hold to repeat, middle-click for 0 / 100) flanking a numeric LCD readout (click to mute, drag left/down or up/right to adjust smoothly),
   - mouse wheel over the volume area changes it by 2%.
   - The volume is remembered between visits.
 - **Two-row VFD display** on the bottom left showing time (`2:36 / 10:00`),
@@ -145,6 +145,7 @@ PerfectPlayer.upgrade_all(`.article video`)
 |-------------------------|-------------------------|---------------------------------------------------------|
 | `volume_step`           | `5`                     | Percent per button press or arrow key                   |
 | `volume_step_wheel`     | `2`                     | Percent per mouse wheel tick                            |
+| `volume_drag_distance`  | `200`                   | Pixels of drag on the volume label for a 0%–100% sweep  |
 | `seek_step`             | `10`                    | Seconds for `-10s`/`+10s` and left/right arrow keys     |
 | `seek_step_long`        | `60`                    | Seconds when middle-clicking `-10s`/`+10s`              |
 | `hide_delay_leave`      | `500`                   | ms to hide controls after the cursor leaves             |
