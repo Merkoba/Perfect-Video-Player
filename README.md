@@ -25,7 +25,7 @@ some random point of the video.
 │                          ( ▶ )                              │  ← play/pause feedback in the center
 │                                                             │
 ├━━━━━━━━━━━━━━━━━━━●─────────────────────────────────────────┤  ← full-width seekbar directly above the panel
-│ 2:36 / 10:00   [«1m][‹10s] [▶] [10s›][1m»]   [-] 64 [+]  [⛶]│  ← panel
+│ 2:36 / 10:00         [«] [▶] [»]           [-] 64 [+]  [⛶]  │  ← panel
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -35,18 +35,20 @@ some random point of the video.
   and drag across the full width of the player, with a big LCD timestamp above
   the bar on hover.
 - **Transport cluster in the center:** a big play/pause button with a
-  machined chrome bezel and glossy aqua core, flanked by quick `1m` / `10s`
-  rewind and forward buttons (`« 1m`, `‹ 10s`, `▶`, `10s ›`, `1m »`) when there
-  is room (outer `1m` buttons hide first on narrower players, then `10s`).
+  machined chrome bezel and glossy aqua core, flanked by quick rewind and
+  forward buttons (`«`, `▶`, `»`) that skip `10s` on click and `1m` on
+  middle-click when there is room.
 - **Volume and a compact fullscreen button** on the bottom right:
   - `-` and `+` buttons (5% steps, hold to repeat, middle-click for 0 / 100) flanking a numeric LCD readout (click it to mute),
   - mouse wheel over the volume area changes it by 2%.
   - The volume is remembered between visits.
 - **Two-row VFD display** on the bottom left showing time (`2:36 / 10:00`),
   resolution badge (`1080p` / `4K`), filename, file size (`46.3 MB`), and
-  bitrate (`4.2 Mbps`). Clicking it opens a media info popup over the video
-  with all available details at a glance (file, resolution, aspect ratio,
-  duration, size, bitrate, format).
+  bitrate (`4.2 Mbps`) when there is enough space, progressively sacrificing
+  secondary metadata down to a compact time-only readout as the player gets
+  narrower. Clicking it always opens a media info popup over the video with all
+  available details at a glance (file, resolution, aspect ratio, duration,
+  size, bitrate, format).
 - **Click empty video space to play/pause, double-click for fullscreen.**
   Single-clicking the empty video area toggles playback (with clean centered
   feedback) and double-clicking it toggles fullscreen. Clicking or
@@ -64,8 +66,9 @@ some random point of the video.
   playback. Effects only use `transform`/`opacity`, sparks are capped, and the
   progress animation loop only runs while the video plays *and* the controls
   are visible. Everything decorative turns off with `prefers-reduced-motion`.
-- **Scales with the player.** Sizes use container query units, so a 400px
-  player gets compact controls and a fullscreen one gets big ones.
+- **Consistent, readable controls.** Buttons, seekbar, and labels keep fixed
+  sizes across player widths so they never shrink into tiny targets — on
+  narrower players, secondary controls and metadata hide gracefully instead.
 - **Keyboard support** when the player is focused (see below).
 - **No dependencies or build step.** Plain JS + CSS.
 
@@ -143,7 +146,7 @@ PerfectPlayer.upgrade_all(`.article video`)
 | `volume_step`           | `5`                     | Percent per button press or arrow key                   |
 | `volume_step_wheel`     | `2`                     | Percent per mouse wheel tick                            |
 | `seek_step`             | `10`                    | Seconds for `-10s`/`+10s` and left/right arrow keys     |
-| `seek_step_long`        | `60`                    | Seconds for the `-1m`/`+1m` buttons                     |
+| `seek_step_long`        | `60`                    | Seconds when middle-clicking `-10s`/`+10s`              |
 | `hide_delay_leave`      | `500`                   | ms to hide controls after the cursor leaves             |
 | `hide_delay_idle`       | `2000`                  | ms to hide controls after idle on empty video area      |
 | `fullscreen_hide_block` | `500`                   | ms to ignore pointer movement after entering fullscreen |
