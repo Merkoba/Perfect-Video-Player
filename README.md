@@ -42,13 +42,11 @@ some random point of the video.
   - `-` and `+` buttons (5% steps, hold to repeat, middle-click for 0 / 100) flanking a numeric LCD readout (click to mute, drag left/down or up/right to adjust smoothly),
   - mouse wheel over the volume area changes it by 2%.
   - The volume is remembered between visits.
-- **Two-row VFD display** on the bottom left showing time (`2:36 / 10:00`),
-  resolution badge (`1080p` / `4K`), filename, file size (`46.3 MB`), and
-  bitrate (`4.2 Mbps`) when there is enough space, progressively sacrificing
-  secondary metadata down to a compact time-only readout as the player gets
-  narrower. Clicking it always opens a media info popup over the video with all
-  available details at a glance (file, resolution, aspect ratio, duration,
-  size, bitrate, format).
+- **Clean VFD time display** on the bottom left showing vertically centered
+  time (`2:36 / 10:00`). Clicking it opens a media info popup over the video
+  with all available details at a glance (file, resolution, aspect ratio,
+  duration, format, plus size and bitrate when provided via `data-pvp-size`,
+  with no extra network requests).
 - **Click empty video space to play/pause, double-click for fullscreen.**
   Single-clicking the empty video area toggles playback (with clean centered
   feedback) and double-clicking it toggles fullscreen. Clicking or
