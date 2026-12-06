@@ -237,9 +237,14 @@ Pick a built-in theme with the `theme` option, `data-pvp-theme`, or
 Use `auto` to match the page: the player finds the first ancestor with a
 visible background (a solid color, or the average of a gradient's colors) and
 picks the theme closest to its hue. Neutral backgrounds (white, black, gray)
-get the default blue. An `auto` theme re-checks when the system light/dark
-preference changes; call `player.set_theme("auto")` again after restyling the
-page any other way. `player.theme` holds the theme that was picked.
+get the default blue.
+
+An `auto` theme follows the page as it changes. It re-checks when any
+attribute changes on an element behind the player (`class`, `style`,
+`data-theme`, ...), when stylesheets are added, removed or loaded, when a
+background transition finishes, and when the system light/dark preference
+changes. That covers most page theme switchers. For anything else, call
+`player.refresh_auto_theme()`. `player.theme` holds the theme that was picked.
 
 The list is available as `PerfectPlayer.themes`. Each theme is a
 `.pvp_theme_<name>` class that only sets CSS custom properties, so you can
