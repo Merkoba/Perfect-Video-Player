@@ -66,12 +66,12 @@ App.setup_loader = () => {
   })
 }
 
-// One button per built-in theme, switching the main player live
+// One button per built-in theme (plus auto), switching the main player live
 App.setup_themes = () => {
   let container = document.querySelector(`#themes`)
   let player = PerfectPlayer.get(`#main_video`)
 
-  for (let name of PerfectPlayer.themes) {
+  for (let name of [`auto`, ...PerfectPlayer.themes]) {
     let button = document.createElement(`button`)
     button.type = `button`
     button.className = `demo_button`

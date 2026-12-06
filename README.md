@@ -73,8 +73,9 @@ of its own. Drop it into any page, or add `data-perfect-player` to a
 Glossy metal and glass inspired by Windows 98/XP, Winamp and FL Studio, kept
 clean and minimal: a chrome play button, a VFD-style time display and volume
 readout. It ships with seven color themes (blue, green, amber, red, purple,
-pink, graphite), and every color and size is a CSS custom property, so a new
-theme is a handful of lines (see [Theming](#theming)).
+pink, graphite) plus an `auto` mode that matches the page background.
+Every color and size is a CSS custom property, so a new theme is a handful
+of lines (see [Theming](#theming)).
 
 ### Cheap effects
 
@@ -197,7 +198,7 @@ PerfectPlayer.upgrade_all(`.article video`)
 | `fullscreen_button`     | `true`                  | Show the compact fullscreen button on the bottom right  |
 | `particles`             | `true`                  | Sparks on the seekbar                                   |
 | `keyboard`              | `true`                  | Keyboard shortcuts while focused                        |
-| `theme`                 | `blue`                  | Color theme (see [Theming](#theming))                   |
+| `theme`                 | `blue`                  | Color theme or `auto` (see [Theming](#theming))         |
 
 Global defaults can be changed through `PerfectPlayer.defaults`.
 
@@ -232,6 +233,13 @@ Pick a built-in theme with the `theme` option, `data-pvp-theme`, or
 | `purple`   | Violet with a lilac readout              |
 | `pink`     | Magenta with a pink readout              |
 | `graphite` | Hueless steel with a white readout       |
+
+Use `auto` to match the page: the player finds the first ancestor with a
+visible background (a solid color, or the average of a gradient's colors) and
+picks the theme closest to its hue. Neutral backgrounds (white, black, gray)
+get the default blue. An `auto` theme re-checks when the system light/dark
+preference changes; call `player.set_theme("auto")` again after restyling the
+page any other way. `player.theme` holds the theme that was picked.
 
 The list is available as `PerfectPlayer.themes`. Each theme is a
 `.pvp_theme_<name>` class that only sets CSS custom properties, so you can
