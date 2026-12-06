@@ -362,6 +362,22 @@
   transition: box-shadow 0.2s ease;
 }
 
+/*
+  Keyboard focus ring drawn inside the track (the overlay clips outside rings),
+  on a top layer so the fill and buffer bars don't cover it
+*/
+.pvp_seek:focus-visible {
+  outline: none;
+}
+
+.pvp_seek:focus-visible .pvp_seek_track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 2px var(--pvp_accent_mid);
+  pointer-events: none;
+}
+
 .pvp_seek.pvp_hovering .pvp_seek_track,
 .pvp_seeking .pvp_seek_track {
   box-shadow:

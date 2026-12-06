@@ -6,6 +6,9 @@
 
 const App = {}
 
+// Object URL of the currently loaded local file, revoked when replaced
+App.object_url = ``
+
 App.init = () => {
   App.setup_loader()
 }
@@ -29,8 +32,17 @@ App.load_source = (src, title = ``, size = 0) => {
     delete video.dataset.pvpSize
   }
 
+  // Free the previous local file once it's no longer the source
+  if (App.object_url && (App.object_url !== src)) {
+    URL.revokeObjectURL(App.object_url)
+    App.object_url = ``
+  }
+
   video.src = src
-  video.play()
+
+  video.play().catch((err) => {
+    console.error(`Demo: playback failed`, err)
+  })
 }
 
 App.setup_loader = () => {
@@ -38,7 +50,9 @@ App.setup_loader = () => {
     let file = e.target.files[0]
 
     if (file) {
-      App.load_source(URL.createObjectURL(file), file.name, file.size)
+      let url = URL.createObjectURL(file)
+      App.load_source(url, file.name, file.size)
+      App.object_url = url
     }
   })
 

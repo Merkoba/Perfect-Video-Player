@@ -52,9 +52,9 @@ some random point of the video.
   feedback) and double-clicking it toggles fullscreen. Clicking or
   double-clicking the panel background does nothing so missed buttons never
   pause or fullscreen by accident.
-- **Controls get out of the way.** They hide 0.5 seconds after the cursor
-  leaves the player, after 2 seconds without moving over the empty video area,
-  or immediately when entering fullscreen (ignoring movement for 0.5 seconds).
+- **Controls get out of the way.** They hide 1 second after the cursor
+  leaves the player, after 3 seconds without moving over the empty video area,
+  or immediately when entering fullscreen (ignoring movement for 0.8 seconds).
   They stay visible while the cursor rests on the bottom panel or seekbar, and
   never hide in the middle of a drag. The cursor hides too.
 - **Looks good.** Glossy metal and glass inspired by Windows 98/XP, Winamp and
@@ -144,11 +144,11 @@ PerfectPlayer.upgrade_all(`.article video`)
 | `volume_step`           | `5`                     | Percent per button press or arrow key                   |
 | `volume_step_wheel`     | `2`                     | Percent per mouse wheel tick                            |
 | `volume_drag_distance`  | `200`                   | Pixels of drag on the volume label for a 0%–100% sweep  |
-| `seek_step`             | `10`                    | Seconds for `-10s`/`+10s` and left/right arrow keys     |
+| `seek_step`             | `10`                    | Seconds for `-10s`/`+10s`, `←`/`→` and `J`/`L`          |
 | `seek_step_long`        | `60`                    | Seconds when middle-clicking `-10s`/`+10s`              |
-| `hide_delay_leave`      | `500`                   | ms to hide controls after the cursor leaves             |
-| `hide_delay_idle`       | `2000`                  | ms to hide controls after idle on empty video area      |
-| `fullscreen_hide_block` | `500`                   | ms to ignore pointer movement after entering fullscreen |
+| `hide_delay_leave`      | `1000`                  | ms to hide controls after the cursor leaves             |
+| `hide_delay_idle`       | `3000`                  | ms to hide controls after idle on empty video area      |
+| `fullscreen_hide_block` | `800`                   | ms to ignore pointer movement after entering fullscreen |
 | `click_to_play`         | `true`                  | Single click on empty video space toggles play/pause    |
 | `remember_volume`       | `true`                  | Save the volume in `localStorage`                       |
 | `storage_key`           | `perfect_player_volume` | `localStorage` key for the volume                       |
@@ -160,16 +160,23 @@ Global defaults can be changed through `PerfectPlayer.defaults`.
 
 ### Keyboard
 
-| Key                  | Action              |
-|----------------------|---------------------|
-| `Space` / `K`        | Play / Pause        |
-| `←` / `→`            | Seek 10 seconds     |
-| `J` / `L`            | Seek 10 seconds     |
-| `↑` / `↓`            | Volume ±5%          |
-| `M`                  | Mute                |
-| `F`                  | Fullscreen          |
-| `0`–`9`              | Jump to 0%–90%      |
-| `Home` / `End`       | Start / End         |
+| Key                  | Action                                 |
+|----------------------|----------------------------------------|
+| `Space` / `K`        | Play / Pause                           |
+| `←` / `→`, `J` / `L` | Seek `seek_step` (10s by default)      |
+| `↑` / `↓`            | Volume ± `volume_step` (5% by default) |
+| `M`                  | Mute                                   |
+| `F`                  | Fullscreen                             |
+| `0`–`9`              | Jump to 0%–90%                         |
+| `Home` / `End`       | Start / End                            |
+
+The seekbar and buttons can be reached with `Tab` (hidden controls reappear
+on the first `Tab`), and the seekbar announces the time to screen readers
+(e.g. "2:36 of 10:00"). Controls stay visible while one of them has keyboard
+focus; `Esc` or a click hands focus back to the player so they can hide again.
+
+On iPhone Safari, which can only fullscreen the `<video>` itself, fullscreen
+falls back to the native iOS video player.
 
 ### Theming
 
