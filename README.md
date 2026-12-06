@@ -1,74 +1,114 @@
 # Perfect Video Player
 
-A prototype of how web video players *should* work. It replaces the native
-`<video>` controls with a layout designed around one idea: **you should never
-seek by accident**.
+A drop-in replacement for the native `<video>` controls: a polished, glossy,
+keyboard-friendly player in two plain files, with no dependencies and no
+build step.
 
 ![](image.jpg)
 
 ---
 
-![layout](https://img.shields.io/badge/seekbar-clear%20of%20buttons-3cb6ff) ![license](https://img.shields.io/badge/license-GPLv3-72ffa6)
+![deps](https://img.shields.io/badge/dependencies-none-3cb6ff) ![license](https://img.shields.io/badge/license-MIT-72ffa6)
 
-## The problem
+## About
 
-On most players the seekbar is a thin line glued to the bottom of the video,
-right above the buttons. It's hard to grab, hard to drag, and when you aim for
-the play or volume button you often land on the seekbar instead and jump to
-some random point of the video.
+This started as an experiment in fixing seekbars: a big one placed in the
+middle of the video, far from the buttons, so you could never seek by
+accident. In practice the traditional layout won, and the project became
+something simpler: a nice player that sweats the small details.
 
-## The layout
+The name stays, a little tongue in cheek.
+
+## Layout
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                                                             │
-│                          ( ▶ )                              │  ← play/pause feedback in the center
+│                          ( ▶ )                              │  ← play/pause feedback
 │                                                             │
-├━━━━━━━━━━━━━━━━━━━●─────────────────────────────────────────┤  ← full-width seekbar directly above the panel
+├━━━━━━━━━━━━━━━━━━━●─────────────────────────────────────────┤  ← full-width seekbar
 │ 2:36 / 10:00         [«] [▶] [»]           [-] 64 [+]  [⛶]  │  ← panel
 └─────────────────────────────────────────────────────────────┘
 ```
 
 ## Strengths
 
-- **Full-width seekbar directly above the bottom panel.** Big, easy to click
-  and drag across the full width of the player, with a big LCD timestamp above
-  the bar on hover.
-- **Transport cluster in the center:** a big play/pause button with a
-  machined chrome bezel and glossy aqua core, flanked by quick rewind and
-  forward buttons (`«`, `▶`, `»`) that skip `10s` on click and `1m` on
-  middle-click when there is room.
-- **Volume and a compact fullscreen button** on the bottom right:
-  - `-` and `+` buttons (5% steps, hold to repeat, middle-click for 0 / 100) flanking a numeric LCD readout (click to mute, drag left/down or up/right to adjust smoothly),
-  - mouse wheel over the volume area changes it by 2%.
-  - The volume is remembered between visits.
-- **Clean VFD time display** on the bottom left showing vertically centered
-  time (`2:36 / 10:00`). Clicking it opens a media info popup over the video
-  with all available details at a glance (file, resolution, aspect ratio,
-  duration, format, plus size and bitrate when provided via `data-pvp-size`,
-  with no extra network requests).
-- **Click empty video space to play/pause, double-click for fullscreen.**
-  Single-clicking the empty video area toggles playback (with clean centered
-  feedback) and double-clicking it toggles fullscreen. Clicking or
-  double-clicking the panel background does nothing so missed buttons never
-  pause or fullscreen by accident.
-- **Controls get out of the way.** They hide 1 second after the cursor
-  leaves the player, after 3 seconds without moving over the empty video area,
-  or immediately when entering fullscreen (ignoring movement for 0.8 seconds).
-  They stay visible while the cursor rests on the bottom panel or seekbar, and
-  never hide in the middle of a drag. The cursor hides too.
-- **Looks good.** Glossy metal and glass inspired by Windows 98/XP, Winamp and
-  FL Studio, kept clean and minimal.
-- **Pleasant, but cheap, effects.** Sparks fly from the seekbar when you click
-  or drag it, buttons ripple when pressed, and a big icon pops when toggling
-  playback. Effects only use `transform`/`opacity`, sparks are capped, and the
-  progress animation loop only runs while the video plays *and* the controls
-  are visible. Everything decorative turns off with `prefers-reduced-motion`.
-- **Consistent, readable controls.** Buttons, seekbar, and labels keep fixed
-  sizes across player widths so they never shrink into tiny targets — on
-  narrower players, secondary controls and metadata hide gracefully instead.
-- **Keyboard support** when the player is focused (see below).
-- **No dependencies or build step.** Plain JS + CSS.
+### It's still your `<video>`
+
+The player wraps the original element instead of replacing it. Your CSS,
+classes, inline styles, event listeners and the native context menu keep
+working, and the controls overlay follows the video's rendered box even when
+the host page resizes, hides or restyles it. `destroy()` puts the plain
+`<video>` back.
+
+### Small and self-contained
+
+One JS file and one CSS file. No framework, no bundler, no network requests
+of its own. Drop it into any page, or add `data-perfect-player` to a
+`<video>` and you're done.
+
+### Interaction details done right
+
+- **Seekbar:** full width, tall, easy to grab and drag, with a time preview on
+  hover. Seeking while dragging is throttled to the decoder, so scrubbing stays
+  smooth instead of flooding the browser with seeks.
+- **Transport:** a big play/pause button flanked by rewind and forward buttons
+  (`10s` on click, `1m` on middle-click by default).
+- **Volume:** `-` / `+` buttons (hold to repeat, middle-click for 0 / 100), a
+  numeric readout you can click to mute or drag to adjust, mouse wheel support,
+  and the level is remembered between visits.
+- **Clicks that do what you mean:** a single click on the video plays/pauses,
+  a double click toggles fullscreen without flickering playback in between,
+  and clicking the panel background does nothing, so a near-miss never pauses
+  the video.
+- **Controls that get out of the way:** they hide 1 second after the cursor
+  leaves, after 3 seconds idle over the video, and right away when entering
+  fullscreen. They never hide mid-drag, while hovered, or while a control has
+  keyboard focus.
+- **Touch:** tapping the video shows and hides the controls instead of
+  pausing.
+
+### Distinct look, easy to retheme
+
+Glossy metal and glass inspired by Windows 98/XP, Winamp and FL Studio, kept
+clean and minimal: a chrome play button, a VFD-style time display and volume
+readout. Every color and size is a CSS custom property, so a new theme is a
+handful of lines (see [Theming](#theming)).
+
+### Cheap effects
+
+Sparks on the seekbar, ripples on buttons and a centered play/pause flash.
+They only animate `transform` and `opacity`, sparks are capped, the progress
+loop only runs while the video plays *and* the controls are visible, and
+everything decorative turns off with `prefers-reduced-motion`.
+
+### Scales down gracefully
+
+Buttons and text keep fixed, comfortable sizes at every player width. On
+narrow players, secondary controls and details hide (via container queries)
+instead of shrinking into tiny targets.
+
+### Accessible
+
+Full keyboard control, a `Tab`-reachable seekbar that announces the time to
+screen readers, labeled buttons and visible focus rings.
+
+### Media info
+
+Clicking the time display opens a popup with the file name, resolution,
+aspect ratio, duration and format. Size and bitrate show up too when the size
+is provided via `data-pvp-size`; nothing is fetched to find it.
+
+## Where it could go
+
+The core is solid enough to build on. Natural next steps:
+
+- Captions / subtitles (`<track>`) with a toggle
+- Playback speed control
+- Picture-in-picture button
+- Thumbnail previews on seekbar hover
+- Chapter markers on the seekbar
+- An ES module / npm package build
 
 ## Usage
 
@@ -95,7 +135,7 @@ ready:
 <video data-perfect-player src="movie.mp4" poster="poster.jpg"></video>
 ```
 
-Any `controls` attribute is removed. Host CSS, inline styles, classes, margins,
+Any `controls` attribute is removed (and restored by `destroy()`). Host CSS, inline styles, classes, margins,
 hide/show toggles, and event listeners on the `<video>` continue to work as-is
 — the controls overlay automatically tracks the `<video>`'s rendered box.
 
@@ -175,12 +215,10 @@ on the first `Tab`), and the seekbar announces the time to screen readers
 (e.g. "2:36 of 10:00"). Controls stay visible while one of them has keyboard
 focus; `Esc` or a click hands focus back to the player so they can hide again.
 
-On iPhone Safari, which can only fullscreen the `<video>` itself, fullscreen
-falls back to the native iOS video player.
-
 ### Theming
 
-Every color and size is a CSS custom property on `.pvp`:
+Every color and size is a CSS custom property on `.pvp`. For example, an
+orange theme instead of the default blue:
 
 ```css
 .pvp {
@@ -219,7 +257,8 @@ python -m http.server
 ## Browser support
 
 Modern evergreen browsers (Chrome, Edge, Firefox, Safari 16+). It relies on
-pointer events, container queries and `backdrop-filter`.
+pointer events, container queries and `backdrop-filter`. On iPhone Safari,
+fullscreen falls back to the native iOS video player.
 
 ## License
 
