@@ -72,8 +72,9 @@ of its own. Drop it into any page, or add `data-perfect-player` to a
 
 Glossy metal and glass inspired by Windows 98/XP, Winamp and FL Studio, kept
 clean and minimal: a chrome play button, a VFD-style time display and volume
-readout. Every color and size is a CSS custom property, so a new theme is a
-handful of lines (see [Theming](#theming)).
+readout. It ships with seven color themes (blue, green, amber, red, purple,
+pink, graphite), and every color and size is a CSS custom property, so a new
+theme is a handful of lines (see [Theming](#theming)).
 
 ### Cheap effects
 
@@ -142,14 +143,14 @@ hide/show toggles, and event listeners on the `<video>` continue to work as-is
 Options can also be set in HTML using `data-pvp-*` attributes:
 
 ```html
-<video data-perfect-player data-pvp-volume-step="5" data-pvp-keyboard="false" src="movie.mp4"></video>
+<video data-perfect-player data-pvp-theme="green" data-pvp-keyboard="false" src="movie.mp4"></video>
 ```
 
 ### Manual
 
 ```js
 let player = PerfectPlayer.upgrade(document.querySelector(`#my_video`), {
-  volume_step: 5,
+  theme: `purple`,
   hide_delay_idle: 2000,
 })
 
@@ -163,6 +164,7 @@ player.seek_to(90)
 player.set_volume(50)
 player.toggle_mute()
 player.toggle_fullscreen()
+player.set_theme(`amber`)
 
 // The original element is still there, use it for anything else
 player.video.addEventListener(`ended`, () => {})
@@ -195,6 +197,7 @@ PerfectPlayer.upgrade_all(`.article video`)
 | `fullscreen_button`     | `true`                  | Show the compact fullscreen button on the bottom right  |
 | `particles`             | `true`                  | Sparks on the seekbar                                   |
 | `keyboard`              | `true`                  | Keyboard shortcuts while focused                        |
+| `theme`                 | `blue`                  | Color theme (see [Theming](#theming))                   |
 
 Global defaults can be changed through `PerfectPlayer.defaults`.
 
@@ -217,18 +220,43 @@ focus; `Esc` or a click hands focus back to the player so they can hide again.
 
 ### Theming
 
-Every color and size is a CSS custom property on `.pvp`. For example, an
-orange theme instead of the default blue:
+Pick a built-in theme with the `theme` option, `data-pvp-theme`, or
+`player.set_theme()` at any time:
+
+| Theme      | Look                                     |
+|------------|------------------------------------------|
+| `blue`     | Aqua glass with a cyan readout (default) |
+| `green`    | Emerald with a classic green LCD         |
+| `amber`    | Orange with an amber VFD                 |
+| `red`      | Crimson with a red readout               |
+| `purple`   | Violet with a lilac readout              |
+| `pink`     | Magenta with a pink readout              |
+| `graphite` | Hueless steel with a white readout       |
+
+The list is available as `PerfectPlayer.themes`. Each theme is a
+`.pvp_theme_<name>` class that only sets CSS custom properties, so you can
+also make your own:
 
 ```css
-.pvp {
-  --pvp_accent_top: #ffd9b4;
-  --pvp_accent_mid: #ff9a3c;
-  --pvp_accent_low: #e06216;
-  --pvp_accent_end: #a8420b;
-  --pvp_glow: rgba(255, 150, 70, 0.6);
-  --pvp_lcd_text: #ffcf5a;
+.pvp.my_theme {
+  --pvp_accent_top: #d2fff4;    /* seekbar fill and play button gradient */
+  --pvp_accent_mid: #2fe0c0;
+  --pvp_accent_low: #12a88c;
+  --pvp_accent_end: #0a6e5c;
+  --pvp_accent_rim: #0e8a73;    /* bottom edge of the play button */
+  --pvp_glow: rgba(60, 230, 200, 0.6);
+  --pvp_glow_soft: rgba(60, 230, 200, 0.3);
+  --pvp_lcd_text: #8affe6;      /* time and volume readouts */
+  --pvp_lcd_dim: rgba(160, 255, 235, 0.72);
+  --pvp_lcd_glow: rgba(80, 255, 220, 0.5);
+  --pvp_lcd_edge: rgba(150, 255, 230, 0.45);
+  --pvp_lcd_bg_top: #03110e;
+  --pvp_lcd_bg_low: #08211b;
 }
+```
+
+```js
+player.root.classList.add(`my_theme`)
 ```
 
 ## Files

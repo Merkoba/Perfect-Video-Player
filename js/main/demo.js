@@ -11,6 +11,7 @@ App.object_url = ``
 
 App.init = () => {
   App.setup_loader()
+  App.setup_themes()
 }
 
 // Swap the source of the main video
@@ -63,6 +64,30 @@ App.setup_loader = () => {
       App.load_source(url)
     }
   })
+}
+
+// One button per built-in theme, switching the main player live
+App.setup_themes = () => {
+  let container = document.querySelector(`#themes`)
+  let player = PerfectPlayer.get(`#main_video`)
+
+  for (let name of PerfectPlayer.themes) {
+    let button = document.createElement(`button`)
+    button.type = `button`
+    button.className = `demo_button`
+    button.textContent = name
+    button.classList.toggle(`active`, name === player.options.theme)
+
+    button.addEventListener(`click`, () => {
+      player.set_theme(name)
+
+      for (let other of container.querySelectorAll(`button`)) {
+        other.classList.toggle(`active`, other === button)
+      }
+    })
+
+    container.append(button)
+  }
 }
 
 window.onload = () => {
