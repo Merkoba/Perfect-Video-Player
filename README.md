@@ -73,9 +73,9 @@ of its own. Drop it into any page, or add `data-perfect-player` to a
 Glossy metal and glass inspired by Windows 98/XP, Winamp and FL Studio, kept
 clean and minimal: a chrome play button, a VFD-style time display and volume
 readout. It ships with seven color themes (blue, green, amber, red, purple,
-pink, graphite) plus an `auto` mode that matches the page background.
-Every color and size is a CSS custom property, so a new theme is a handful
-of lines (see [Theming](#theming)).
+pink, graphite) plus an `auto` mode that generates a theme in the page's own
+hue. Every color and size is a CSS custom property, so a new theme is a
+handful of lines (see [Theming](#theming)).
 
 ### Cheap effects
 
@@ -199,6 +199,7 @@ PerfectPlayer.upgrade_all(`.article video`)
 | `particles`             | `true`                  | Sparks on the seekbar                                   |
 | `keyboard`              | `true`                  | Keyboard shortcuts while focused                        |
 | `theme`                 | `blue`                  | Color theme or `auto` (see [Theming](#theming))         |
+| `theme_source`          | `""`                    | CSS variable an `auto` theme reads its color from       |
 
 Global defaults can be changed through `PerfectPlayer.defaults`.
 
@@ -236,15 +237,32 @@ Pick a built-in theme with the `theme` option, `data-pvp-theme`, or
 
 Use `auto` to match the page: the player finds the first ancestor with a
 visible background (a solid color, or the average of a gradient's colors) and
-picks the theme closest to its hue. Neutral backgrounds (white, black, gray)
-get the default blue.
+generates a theme in that exact hue. Only the hue is taken from the page; the
+lightness and saturation of every color follow a fixed recipe (averaged from
+the presets, in the perceptual OKLCH space), so any hue gets the same gloss
+and contrast as the built-in themes. Neutral sources (white, black, gray) get
+the default blue preset.
 
 An `auto` theme follows the page as it changes. It re-checks when any
 attribute changes on an element behind the player (`class`, `style`,
 `data-theme`, ...), when stylesheets are added, removed or loaded, when a
 background transition finishes, and when the system light/dark preference
 changes. That covers most page theme switchers. For anything else, call
-`player.refresh_auto_theme()`. `player.theme` holds the theme that was picked.
+`player.refresh_auto_theme()`. `player.theme` reads `auto:<hue>` (like
+`auto:145`), or `blue` when it fell back to the preset.
+
+The background isn't always the best hint: a white page with green links is
+really a "green" site. Point `auto` at one of the page's own CSS variables
+with `theme_source` and it uses that color instead:
+
+```html
+<video data-perfect-player data-pvp-theme="auto" data-pvp-theme-source="--link_color" src="movie.mp4"></video>
+```
+
+The variable is read where the player sits, so values set on `:root` or any
+parent (including `var()` references and per-theme overrides) work, and the
+player follows it when the page switches themes. If the variable is missing
+or isn't a valid color, the background is used.
 
 The list is available as `PerfectPlayer.themes`. Each theme is a
 `.pvp_theme_<name>` class that only sets CSS custom properties, so you can
