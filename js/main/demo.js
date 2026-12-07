@@ -2,6 +2,7 @@
   Demo page logic: load a local file or a URL into the main player.
   The players themselves are created automatically by perfect_player.js
   because the <video> elements have the data-perfect-player attribute.
+  T: 1
 */
 
 const App = {}
@@ -93,4 +94,3 @@ App.setup_themes = () => {
 window.onload = () => {
   App.init()
 }
-
