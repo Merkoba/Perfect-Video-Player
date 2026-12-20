@@ -27,7 +27,7 @@ The name stays, a little tongue in cheek.
 │                          ( ▶ )                              │  ← play/pause feedback
 │                                                             │
 ├━━━━━━━━━━━━━━━━━━━●─────────────────────────────────────────┤  ← full-width seekbar
-│ 2:36 / 10:00         [«] [▶] [»]           [-] 64 [+]  [⛶]  │  ← panel
+│ 2:36 / 10:00         [«] [▶] [»]         [♪] ━━━━●───  [⛶]  │  ← panel
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -54,9 +54,8 @@ of its own. Drop it into any page, or add `data-perfect-player` to a
   smooth instead of flooding the browser with seeks.
 - **Transport:** a big play/pause button flanked by rewind and forward buttons
   (`10s` on click, `1m` on middle-click by default).
-- **Volume:** `-` / `+` buttons (hold to repeat, middle-click for 0 / 100), a
-  numeric readout you can click to mute or drag to adjust, mouse wheel support,
-  and the level is remembered between visits.
+- **Volume:** a slider you can click or drag, a speaker button to mute,
+  mouse wheel support, and the level is remembered between visits.
 - **Clicks that do what you mean:** a single click on the video plays/pauses,
   a double click toggles fullscreen without flickering playback in between,
   and clicking the panel background does nothing, so a near-miss never pauses
@@ -71,8 +70,8 @@ of its own. Drop it into any page, or add `data-perfect-player` to a
 ### Distinct look, easy to retheme
 
 Glossy metal and glass inspired by Windows 98/XP, Winamp and FL Studio, kept
-clean and minimal: a chrome play button, a VFD-style time display and volume
-readout. It ships with seven color themes (blue, green, amber, red, purple,
+clean and minimal: a chrome play button, a VFD-style time display and a glossy
+volume slider. It ships with seven color themes (blue, green, amber, red, purple,
 pink, graphite) plus an `auto` mode that generates a theme in the page's own
 hue. Every color and size is a CSS custom property, so a new theme is a
 handful of lines (see [Theming](#theming)).
@@ -184,9 +183,8 @@ PerfectPlayer.upgrade_all(`.article video`)
 
 | Option                  | Default                 | Description                                             |
 |-------------------------|-------------------------|---------------------------------------------------------|
-| `volume_step`           | `5`                     | Percent per button press or arrow key                   |
+| `volume_step`           | `5`                     | Percent per arrow key                                   |
 | `volume_step_wheel`     | `2`                     | Percent per mouse wheel tick                            |
-| `volume_drag_distance`  | `200`                   | Pixels of drag on the volume label for a 0%–100% sweep  |
 | `seek_step`             | `10`                    | Seconds for `-10s`/`+10s`, `←`/`→` and `J`/`L`          |
 | `seek_step_long`        | `60`                    | Seconds when middle-clicking `-10s`/`+10s`              |
 | `hide_delay_leave`      | `1000`                  | ms to hide controls after the cursor leaves             |
@@ -277,7 +275,7 @@ also make your own:
   --pvp_accent_rim: #0e8a73;    /* bottom edge of the play button */
   --pvp_glow: rgba(60, 230, 200, 0.6);
   --pvp_glow_soft: rgba(60, 230, 200, 0.3);
-  --pvp_lcd_text: #8affe6;      /* time and volume readouts */
+  --pvp_lcd_text: #8affe6;      /* time readout */
   --pvp_lcd_dim: rgba(160, 255, 235, 0.72);
   --pvp_lcd_glow: rgba(80, 255, 220, 0.5);
   --pvp_lcd_edge: rgba(150, 255, 230, 0.45);
